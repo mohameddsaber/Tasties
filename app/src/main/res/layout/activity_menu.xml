@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F5F5"
+    tools:context=".MenuActivity">
+
+    <!-- Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/menuToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="Home"
+        app:titleTextColor="@android:color/white" />
+
+    <!-- Header with Welcome and Logout -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@android:color/white"
+        android:elevation="2dp"
+        android:gravity="center_vertical">
+
+        <!-- App Name -->
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Tasties Menu"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/holo_orange_dark" />
+
+        <!-- Welcome Message -->
+        <TextView
+            android:id="@+id/tvWelcome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Welcome!"
+            android:textSize="14sp"
+            android:textColor="#555555"
+            android:layout_marginEnd="8dp" />
+
+        <!-- Logout Button -->
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Logout"
+            android:textSize="12sp"
+            android:backgroundTint="#FF5722"
+            android:textColor="@android:color/white"
+            android:minWidth="60dp" />
+
+    </LinearLayout>
+
+    <!-- Categories (Optional - for future enhancement) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:padding="8dp"
+        android:scrollbars="horizontal">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnAllItems"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="All"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="@android:color/holo_orange_dark"
+                android:textColor="@android:color/white"
+                android:textSize="12sp"
+                android:minWidth="80dp" />
+
+            <Button
+                android:id="@+id/btnBurgers"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Burgers"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="#DDDDDD"
+                android:textColor="#555555"
+                android:textSize="12sp"
+                android:minWidth="80dp" />
+
+            <Button
+                android:id="@+id/btnPizza"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Pizza"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="#DDDDDD"
+                android:textColor="#555555"
+                android:textSize="12sp"
+                android:minWidth="80dp" />
+
+            <Button
+                android:id="@+id/btnDrinks"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Drinks"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="#DDDDDD"
+                android:textColor="#555555"
+                android:textSize="12sp"
+                android:minWidth="80dp" />
+
+            <Button
+                android:id="@+id/btnDesserts"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Desserts"
+                android:backgroundTint="#DDDDDD"
+                android:textColor="#555555"
+                android:textSize="12sp"
+                android:minWidth="80dp" />
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- Menu Items RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewMenu"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp"
+        android:clipToPadding="false" />
+
+    <!-- Cart Summary (Optional) -->
+    <LinearLayout
+        android:id="@+id/layoutCartSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:background="@android:color/white"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvCartItems"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="0 items in cart"
+            android:textSize="14sp"
+            android:textColor="#555555" />
+
+        <Button
+            android:id="@+id/btnViewCart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="View Cart"
+            android:backgroundTint="@android:color/holo_orange_dark"
+            android:textColor="@android:color/white" />
+
+    </LinearLayout>
+
+</LinearLayout>
